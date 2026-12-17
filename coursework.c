@@ -56,6 +56,19 @@ int main(void){
         printf("Invalid input: Enter 1 for Yes or 0 for No.\n");
         return 1;
     }
-    
+    /*Distance Band*/
+    if(distance<=SHORT_MAX_KM){
+        base_fare = SHORT_FARE;
+        band_label = "Short Distance";
+    }
+    else if(distance<=MEDIUM_MAX_KM){
+        base_fare = MEDIUM_FARE;
+        band_label = "Medium Distance";
+    }
+    else{
+        base_fare = LONG_FARE;
+        band_label = "Long Distance";
+    }
+
 
 }
