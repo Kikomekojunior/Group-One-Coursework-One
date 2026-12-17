@@ -56,7 +56,7 @@ int main(void){
         printf("Invalid input: Enter 1 for Yes or 0 for No.\n");
         return 1;
     }
-    /*Distance Band*/
+ /*Distance Band*/
     if(distance<=SHORT_MAX_KM){
         base_fare = SHORT_FARE;
         band_label = "Short Distance";
@@ -69,6 +69,19 @@ int main(void){
         base_fare = LONG_FARE;
         band_label = "Long Distance";
     }
-
+/*Night Surcharge Check*/
+    if(start_hour>=NIGHT_START_HOUR){
+    night_charge=NIGHT_SURCHARGE;
+}
+/*Client Extensions Calculation*/
+    if(has_luggage==1){
+        luggage_charge=LUGGAGE_FEE;
+    }
+    subtotal=base_fare+night_charge+luggage_charge;
+    if (its_return==1) 
+    {
+    return_discount = subtotal * RETURN_DISCOUNT_RATE;
+    }
+    total_fare= subtotal - return_discount;
 
 }
