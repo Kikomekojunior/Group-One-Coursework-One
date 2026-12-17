@@ -83,5 +83,16 @@ int main(void){
     return_discount = subtotal * RETURN_DISCOUNT_RATE;
     }
     total_fare= subtotal - return_discount;
+    /*Fare Slip*/
+    printf("======================================================\n");
+    printf("PASSENGER FARE SLIP\n");
+    printf("======================================================\n");
+    printf("Distance: %.2f km\n", distance);
+    printf("Base Fare: %.2f UGX\n", base_fare);
+    printf("Night Charge: %.2f UGX\n", night_charge);
+    printf("Luggage Charge: %.2f UGX\n", luggage_charge);
+    printf("Subtotal: %.2f UGX\n", subtotal);
+    printf("Return Discount: %.2f UGX\n", return_discount);
+    printf("Total Fare: %.2f UGX\n", total_fare);
 
 }
