@@ -29,11 +29,11 @@ int main(void){
     double return_discount = 0.0;
     double total_fare;
     const char *band_label;
-    printf("======================================================");
-    printf("    BODA-BODA STAGE FARE CALCULATOR     ");
-    printf("Stage: %-38s", STAGE_NAME);
-    printf("Group: %s\n", GROUP_NUMBER);
-    printf("======================================================");
+    printf("\n======================================================\n");
+    printf("\n    BODA-BODA STAGE FARE CALCULATOR    \n");
+    printf("Stage: %-38s\n", STAGE_NAME);
+    printf("Group: %-38s\n", GROUP_NUMBER);
+    printf("======================================================\n");
     
     printf("Enter distance (km): ");
     if (scanf("%lf", &distance) != 1 || distance <= 0.0) {
@@ -94,5 +94,6 @@ int main(void){
     printf("Subtotal: %.2f UGX\n", subtotal);
     printf("Return Discount: %.2f UGX\n", return_discount);
     printf("Total Fare: %.2f UGX\n", total_fare);
-
+    printf("Distance Band: %s\n", band_label);
+    printf("======================================================\n");
 }
