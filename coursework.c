@@ -30,7 +30,7 @@ int main(void){
     double total_fare;
     const char *band_label;
     printf("======================================================");
-    printf("    BODA-BODA STAGE FARE CALCULATOR     ");
+    printf("  BODA-BODA STAGE FARE CALCULATOR");
     printf("Stage: %-38s", STAGE_NAME);
     printf("Group: %s\n", GROUP_NUMBER);
     printf("======================================================");
