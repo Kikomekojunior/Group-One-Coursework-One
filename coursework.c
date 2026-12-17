@@ -78,7 +78,7 @@ int main(void){
         luggage_charge=LUGGAGE_FEE;
     }
     subtotal=base_fare+night_charge+luggage_charge;
-    if (its_return==1) 
+    if (is_return==1) 
     {
     return_discount = subtotal * RETURN_DISCOUNT_RATE;
     }
