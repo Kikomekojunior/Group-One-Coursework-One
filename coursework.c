@@ -72,26 +72,7 @@ int main(void){
     if(start_hour>=NIGHT_START_HOUR){
     night_charge=NIGHT_SURCHARGE;
 }
-/*Client Extensions Calculation*/
-    if(has_luggage==1){
-        luggage_charge=LUGGAGE_FEE;
-    }
-    subtotal=base_fare+night_charge+luggage_charge;
-    if (is_return==1) 
-    {
-    return_discount = subtotal * RETURN_DISCOUNT_RATE;
-    }
-    total_fare= subtotal - return_discount;
-    /*Fare Slip*/
-    printf("======================================================\n");
-    printf("PASSENGER FARE SLIP\n");
-    printf("======================================================\n");
-    printf("Distance: %.2f km\n", distance);
-    printf("Base Fare: %.2f UGX\n", base_fare);
-    printf("Night Charge: %.2f UGX\n", night_charge);
-    printf("Luggage Charge: %.2f UGX\n", luggage_charge);
-    printf("Subtotal: %.2f UGX\n", subtotal);
-    printf("Return Discount: %.2f UGX\n", return_discount);
+
     printf("Total Fare: %.2f UGX\n", total_fare);
     printf("Distance Band: %s\n", band_label);
     printf("======================================================\n");
