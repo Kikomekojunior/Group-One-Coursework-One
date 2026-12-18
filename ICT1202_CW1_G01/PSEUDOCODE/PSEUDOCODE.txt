@@ -1,0 +1,64 @@
+PSEUDOCODE: (CW1, Case 1, Version A)
+Boda-boda Fare Calculator 
+Client: Okello (Stage Chairperson) | Group: G01
+START
+DISPLAY "=== BODA-BODA STAGE FARE CALCULATOR ==="
+DISPLAY "Stage: Central Trading Centre Boda Stage 
+DISPLAY "Group: G01"
+PROMPT "Enter trip distance in km: "
+READ distance
+IF input is invalid OR distance <= 0 THEN
+DISPLAY "Error: Trip distance must be greater than 0 km."
+STOP
+ENDIF
+PROMPT "Enter trip start hour (0 - 23): "
+ READ startHour
+ IF input is invalid OR startHour < 0 OR startHour > 23 THEN
+DISPLAY "Error: Start hour must be an integer between 0 and 23."
+STOP
+ENDIF
+
+PROMPT "Carrying heavy luggage? (1 = Yes, 0 = No): "
+READ hasLuggage
+IF input is invalid OR (hasLuggage != 0 AND hasLuggage != 1) THEN
+DISPLAY "Error: Enter 1 for Yes or 0 for No."
+STOP
+ENDIF
+PROMPT "Is this a round/return trip? (1 = Yes, 0 = No): "
+ READ isReturn
+ IF input is invalid OR (isReturn != 0 AND isReturn != 1) THEN
+ DISPLAY "Error: Enter 1 for Yes or 0 for No."
+ STOP
+  ENDIF
+// Determine base fare by distance band
+IF distance <= SHORT_MAX_KM THEN
+baseFare = SHORT_FARE
+bandName = "Short Distance"
+ELSE IF distance <= MEDIUM_MAX_KM THEN
+baseFare = MEDIUM_FARE
+bandName = "Medium Distance"
+ELSE
+baseFare = LONG_FARE
+bandName = "Long Distance"
+ENDIF
+// Apply night surcharge 
+IF startHour >= NIGHT_START_HOUR THEN
+nightCharge = NIGHT_SURCHARGE
+ ELSE
+ nightCharge = 0
+ ENDIF
+// Client Extensions
+IF hasLuggage == 1 THEN
+luggageCharge = LUGGAGE_FEE
+ELSE
+luggageCharge = 0
+ENDIF
+subtotal = baseFare + nightCharge + luggageCharge
+IF isReturn == 1 THEN
+returnDiscount = subtotal * RETURN_DISCOUNT_RATE
+ELSE
+returnDiscount = 0
+ENDIF
+totalFare = subtotal - returnDiscount
+PRINT Fare Slip (distance, bandName, startHour, baseFare, nightCharge, luggageCharge, returnDiscount, totalFare)
+END

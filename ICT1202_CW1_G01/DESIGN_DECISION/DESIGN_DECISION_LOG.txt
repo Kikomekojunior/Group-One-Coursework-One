@@ -1,0 +1,34 @@
+DESIGN DECISION LOG
+Coursework One — Case 1, Version A (Boda-boda Fare Calculator)
+Group: G01
+
+1. Construct for Distance Bands
+   - Chosen: "else if "ladder using relational comparisons (<=).
+   - Considered: switch statement.
+   - Reason: Trip distance is a continuous floating-point value (e.g., 2.5 km, 6.8 km). 
+In C, switch only matches discrete integer/character constants and cannot evaluate continuous ranges.
+
+2. Ordering of Conditions in the Distance Ladder
+   - Chosen: Ascending upper bounds (<= SHORT_MAX_KM, then <= MEDIUM_MAX_KM, then else).
+   - Considered: Checking medium distance before short distance.
+   - Reason: Checking the narrowest range first guarantees short trips match the Short Distance branch and are not mistakenly captured by the wider Medium Distance condition.
+
+3. Structure for Night Surcharge
+   - Chosen: A standalone if statement after the distance ladder.
+   - Considered: Nesting the night-surcharge check inside every distance band branch.
+   - Reason: The night surcharge applies independently to any distance band. Keeping it separate avoids code duplication and makes the surcharge rule easy to update.
+
+4. Representation of Trip Start Time
+   - Chosen: 24-hour integer format (0 to 23).
+   - Considered: 12-hour clock with an AM/PM string.
+   - Reason: A 24-hour integer avoids string-parsing complexity and user typos while making the threshold check (start_hour >= NIGHT_START_HOUR) simple and unambiguous.
+
+5. Input Validation Method
+   - Chosen: Checking scanf() return values (scanf(...) != 1) alongside logical range bounds.
+   - Considered: Reading inputs directly without checking return values.
+   - Reason: Prevents undefined behavior or garbage calculations when a rider/clerk enters letters, negative distances, or invalid hours.
+
+6. Constant Management
+   - Chosen: #define preprocessor constants at the top of the code
+   - Considered: Hard-coding numeric rates directly inside the if/else expressions.
+   - Reason: Centralizes all rates and limits from the Test-Data Sheet so updates require changing a single line without risking logic errors.
