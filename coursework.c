@@ -34,7 +34,6 @@ int main(void){
     printf("Stage: %-38s\n", STAGE_NAME);
     printf("Group: %-38s\n", GROUP_NUMBER);
     printf("======================================================\n");
-    
     printf("Enter distance (km): ");
     if (scanf("%lf", &distance) != 1 || distance <= 0.0) {
         printf("Invalid input for distance. Please enter a positive number.\n");
@@ -46,12 +45,12 @@ int main(void){
         printf("Invalid input: Start hour must be an integer between 0 and 23\n");
         return 1;
     }
-    printf("Carrying heavy luggage?(1=Yes, 2=No):");
+    printf("Carrying heavy luggage?(1=Yes, 0=No):");
     if (scanf("%d",&has_luggage)!=1 || (has_luggage != 0 && has_luggage!=1)){
         printf("Invalid input: Enter 1 for Yes or 0 for No.\n");
         return 1;
     }
-    printf("Is this a return trip?(1=Yes, 2=No):");
+    printf("Is this a return trip?(1=Yes, 0=No):");
     if (scanf("%d",&is_return)!=1 || (is_return != 0 && is_return!=1)){
         printf("Invalid input: Enter 1 for Yes or 0 for No.\n");
         return 1;
@@ -96,4 +95,5 @@ int main(void){
     printf("Total Fare: %.2f UGX\n", total_fare);
     printf("Distance Band: %s\n", band_label);
     printf("======================================================\n");
+
 }
